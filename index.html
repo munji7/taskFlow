@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Flow</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="welcome-screen" class="welcome-container">
+      <div class="welcome-card">
+        <h1>Hello! 👋</h1>
+        <p>What should we call you?</p>
+        <div class="input-group-welcome">
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Enter your name..."
+            autocomplete="off"
+          />
+          <button onclick="saveName()" class="btn-start">Start Journey</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-wrapper" id="main-app" style="display: none">
+      <div class="app-card">
+        <header class="header">
+          <div class="header-text">
+            <span id="current-date" class="date-badge">Loading...</span>
+            <h1 id="greeting">Welcome</h1>
+          </div>
+
+          <div class="header-controls">
+            <button
+              class="btn-header"
+              onclick="resetName()"
+              title="Change Name"
+            >
+              <i class="fa-solid fa-user-pen"></i>
+            </button>
+            <button
+              class="theme-toggle"
+              onclick="toggleTheme()"
+              title="Toggle Theme"
+            >
+              <i class="fa-regular fa-moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <div class="progress-section">
+          <div class="progress-info">
+            <span class="progress-label">Daily Progress</span>
+            <span class="progress-percent" id="progress-text">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-wrapper">
+            <i class="fa-solid fa-plus input-icon"></i>
+            <input
+              type="text"
+              id="input-task"
+              placeholder="Add a new task..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="controls-wrapper">
+            <select id="input-category">
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Learning">Learning</option>
+            </select>
+            <button class="btn-primary" onclick="addTask()">Add</button>
+          </div>
+        </div>
+
+        <ul id="todo-list" class="task-list"></ul>
+
+        <div id="empty-state" class="empty-state" style="display: none">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <p>All caught up! Time to relax.</p>
+        </div>
+      </div>
+      <footer class="app-footer">
+        <p>&copy; 2026 Task Flow. Built by <a href="#">munji</a></p>
+      </footer>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
